@@ -1,0 +1,38 @@
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; .kpi { margin: 0; } }
+.kpi { display: flex; flex-direction: column; gap: 0.2rem; }
+.kpi-value { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+.kpi-label { color: var(--muted); font-size: 0.88rem; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; .card { margin-bottom: 0; } }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.bars { display: flex; align-items: flex-end; gap: 0.9rem; height: 210px; padding-top: 1rem; border-bottom: 1px dotted var(--line); }
+.bar-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.3rem; }
+.bar { width: 100%; max-width: 46px; background: linear-gradient(180deg, var(--accent), var(--accent-strong)); border-radius: 4px 4px 0 0; min-height: 3px; }
+.bar-value { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+.bar-label { font-size: 0.8rem; color: var(--muted); position: relative; top: 1.6rem; margin-top: -1.2rem; }
+.bars + * { margin-top: 1.8rem; }
+
+.donut-wrap { display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap; }
+.donut { width: 150px; height: 150px; border-radius: 50%; position: relative; flex: none; &::after { content: ''; position: absolute; inset: 30px; border-radius: 50%; background: var(--surface); } }
+.legend { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 150px; li { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0; strong { margin-left: auto; } } }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.hbars { list-style: none; margin: 0 0 0.5rem; padding: 0; li { display: grid; grid-template-columns: 110px 1fr 30px; gap: 0.75rem; align-items: center; padding: 0.35rem 0; } strong { text-align: right; } }
+.hbar { height: 8px; background: var(--bg); border-radius: 999px; i { display: block; height: 100%; background: var(--accent); border-radius: 999px; } }
+
+// ---- карточки туров ----
+.tour-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+.tour-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+.tour-cover { height: 160px; background-size: cover; background-position: center; position: relative; }
+.tour-badge { position: absolute; left: 0.75rem; bottom: 0.75rem; background: rgba(255, 255, 255, 0.92); padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.78rem; }
+.tour-body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; flex: 1; h3 { margin: 0 0 0.15rem; font-size: 1.05rem; } }
+.tour-desc { font-size: 0.88rem; color: var(--muted); flex: 1; }
+.tour-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0.5rem 0 0.75rem; div { display: flex; flex-direction: column; } dt { color: var(--muted); font-size: 0.75rem; } dd { margin: 0; font-weight: 600; font-size: 0.88rem; } }
+.seats-low { color: var(--warn); }
+.seats-out { color: var(--danger); }
+.tour-foot { display: flex; align-items: baseline; gap: 0.5rem; }
+.tour-actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+
+// ---- кабинет ----
+.trip { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; }
+.trip-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+@media (max-width: 800px) { .trip { grid-template-columns: 1fr; gap: 1rem; } }

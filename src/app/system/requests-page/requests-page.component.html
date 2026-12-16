@@ -1,0 +1,97 @@
+<div class="page-head">
+  <h1>Заявки</h1>
+  <button type="button" class="btn btn-primary" (click)="openForm()"><tcrm-icon name="plus"></tcrm-icon>Новая заявка</button>
+</div>
+
+<div class="toolbar">
+  <label class="search">
+    <tcrm-icon name="search" [size]="16"></tcrm-icon>
+    <input type="search" placeholder="Имя, телефон или комментарий" [(ngModel)]="term" (ngModelChange)="page = 1" />
+  </label>
+  <select [(ngModel)]="statusFilter" (ngModelChange)="page = 1" aria-label="Статус">
+    <option value="">Все статусы</option>
+    @for (s of statuses; track s) {
+      <option [value]="s">{{ s | statusLabel }}</option>
+    }
+  </select>
+</div>
+
+@if (loading) {
+  <p class="muted">Загружаем заявки…</p>
+} @else {
+  @let rows = byStatus(requests) | searchFilter: term : searchKeys | sortBy: 'createdAt' : 'desc';
+  <div class="card table-card">
+    <table class="table">
+      <thead>
+        <tr><th>Дата</th><th>Клиент</th><th>Тур</th><th>Менеджер</th><th>Статус</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (r of rows | slice: (page - 1) * pageSize : page * pageSize; track r.id) {
+          <tr>
+            <td class="nowrap">{{ r.createdAt | date: 'd MMM y' }}</td>
+            <td>
+              <strong>{{ r.clientName }}</strong>
+              <span class="cell-sub">{{ r.phone }}</span>
+              @if (r.comment) { <span class="cell-sub">{{ r.comment }}</span> }
+            </td>
+            <td>{{ r.tourId ? tourTitles.get(r.tourId) : '—' }}</td>
+            <td>{{ r.managerId ? staffNames.get(r.managerId) : '—' }}</td>
+            <td>
+              <select class="select-sm st-{{ r.status }}" [ngModel]="r.status" (ngModelChange)="setStatus(r, $event)" aria-label="Статус заявки">
+                @for (s of statuses; track s) {
+                  <option [value]="s">{{ s | statusLabel }}</option>
+                }
+              </select>
+            </td>
+            <td class="actions">
+              <button *tcrmRole="['admin']" type="button" class="icon-btn danger" title="Удалить" (click)="remove(r)"><tcrm-icon name="trash"></tcrm-icon></button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6" class="empty">Заявок по выбранным условиям нет. Измените фильтры или создайте новую заявку.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <tcrm-pager [total]="rows.length" [pageSize]="pageSize" [(page)]="page"></tcrm-pager>
+}
+
+@if (showForm) {
+  <div class="modal-backdrop" (click)="closeForm()">
+    <form class="modal" #f="ngForm" (ngSubmit)="create()" (click)="$event.stopPropagation()" novalidate>
+      <h2>Новая заявка</h2>
+
+      <div class="field" [class.has-error]="clientName.invalid && clientName.touched">
+        <label for="clientName">Имя клиента</label>
+        <input id="clientName" name="clientName" [(ngModel)]="form.clientName" #clientName="ngModel" required minlength="2" />
+        @if (clientName.invalid && clientName.touched) { <span class="form-help-text">Укажите имя, минимум 2 символа.</span> }
+      </div>
+
+      <div class="field" [class.has-error]="phone.invalid && phone.touched">
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" [(ngModel)]="form.phone" #phone="ngModel" required [pattern]="phonePattern" placeholder="+7 (900) 123-45-67" />
+        @if (phone.invalid && phone.touched) { <span class="form-help-text">Введите телефон в формате +7 (900) 123-45-67.</span> }
+      </div>
+
+      <div class="field">
+        <label for="tourId">Тур</label>
+        <select id="tourId" name="tourId" [(ngModel)]="form.tourId">
+          <option [ngValue]="null">Пока не выбран</option>
+          @for (t of tours; track t.id) {
+            <option [ngValue]="t.id">{{ t.title }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="comment">Комментарий</label>
+        <textarea id="comment" name="comment" rows="3" [(ngModel)]="form.comment"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" (click)="closeForm()">Отмена</button>
+        <button type="submit" class="btn btn-primary" [disabled]="f.invalid || saving">Создать заявку</button>
+      </div>
+    </form>
+  </div>
+}

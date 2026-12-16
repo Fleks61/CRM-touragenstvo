@@ -1,0 +1,62 @@
+<div class="page-head"><h1>Мои поездки</h1></div>
+
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" class="tab" [class.active]="tab === 'trips'" (click)="tab = 'trips'">Бронирования ({{ trips.length }})</button>
+  <button type="button" role="tab" class="tab" [class.active]="tab === 'requests'" (click)="tab = 'requests'">Заявки ({{ requests.length }})</button>
+</div>
+
+@if (loading) {
+  <p class="muted">Загружаем данные…</p>
+} @else if (noProfile) {
+  <div class="card empty-card"><p>Ваш аккаунт не связан с карточкой клиента. Обратитесь к менеджеру агентства.</p></div>
+} @else if (tab === 'trips') {
+  @for (t of trips; track t.booking.id) {
+    <article class="card trip">
+      <div class="trip-main">
+        <div class="card-head">
+          <h2>{{ t.tour?.title ?? 'Тур удалён' }}</h2>
+          <span class="badge st-{{ t.booking.status }}">{{ t.booking.status | statusLabel }}</span>
+        </div>
+        @if (t.tour) {
+          <p class="muted">{{ t.tour.country }}, {{ t.tour.city }} · {{ t.tour.dateFrom | date: 'd MMM' }} — {{ t.tour.dateTo | date: 'd MMM y' }}</p>
+        }
+        <p>Туристы: {{ t.booking.travelers.join(', ') }}</p>
+      </div>
+      <div class="trip-pay">
+        <div class="card-head"><span>Оплачено {{ t.paid | priceRub }}</span><strong>{{ t.booking.total | priceRub }}</strong></div>
+        <div class="progress"><i [style.width.%]="t.progress"></i></div>
+        <div class="trip-actions">
+          @if (t.booking.status !== Status.Cancelled && t.balance > 0) {
+            <button type="button" class="btn btn-primary btn-sm" (click)="payBalance(t)"><tcrm-icon name="card" [size]="15"></tcrm-icon>Оплатить {{ t.balance | priceRub }}</button>
+          }
+          @if (t.booking.status === Status.New || t.booking.status === Status.Confirmed) {
+            <button type="button" class="btn btn-ghost btn-sm" (click)="cancel(t)">Отменить поездку</button>
+          }
+        </div>
+      </div>
+    </article>
+  } @empty {
+    <div class="card empty-card">
+      <p>У вас пока нет бронирований.</p>
+      <a routerLink="/cabinet/catalog" class="btn btn-primary">Выбрать тур</a>
+    </div>
+  }
+} @else {
+  <div class="card table-card">
+    <table class="table">
+      <thead><tr><th>Дата</th><th>Тур</th><th>Комментарий</th><th>Статус</th></tr></thead>
+      <tbody>
+        @for (r of requests; track r.id) {
+          <tr>
+            <td class="nowrap">{{ r.createdAt | date: 'd MMM y' }}</td>
+            <td>{{ r.tourId ? tourTitles.get(r.tourId) : '—' }}</td>
+            <td>{{ r.comment || '—' }}</td>
+            <td><span class="badge st-{{ r.status }}">{{ r.status | statusLabel }}</span></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4" class="empty">Заявок пока нет. Откройте каталог и нажмите «Оставить заявку».</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

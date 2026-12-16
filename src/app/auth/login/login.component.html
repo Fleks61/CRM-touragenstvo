@@ -1,0 +1,44 @@
+<form class="auth-card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <h2>Вход в систему</h2>
+  <p class="muted">Введите email и пароль, чтобы продолжить работу.</p>
+
+  @if (message.text) {
+    <div class="alert alert-{{ message.type }}">{{ message.text }}</div>
+  }
+
+  <div class="field" [ngClass]="{ 'has-error': email.invalid && email.touched }">
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" placeholder="name@example.ru" autocomplete="username" />
+    @if (email.invalid && email.touched) {
+      <span class="form-help-text">
+        @if (email.errors?.['required']) { Email не может быть пустым. }
+        @if (email.errors?.['email']) { Введите корректный email. }
+      </span>
+    }
+  </div>
+
+  <div class="field" [ngClass]="{ 'has-error': password.invalid && password.touched }">
+    <label for="password">Пароль</label>
+    <input id="password" type="password" formControlName="password" placeholder="Пароль" autocomplete="current-password" />
+    @if (password.invalid && password.touched) {
+      <span class="form-help-text">
+        @if (password.errors?.['required']) { Пароль не может быть пустым. }
+        @if (password.errors?.['minlength']) {
+          Пароль должен быть не короче {{ password.errors?.['minlength'].requiredLength }} символов. Сейчас {{ password.errors?.['minlength'].actualLength }}.
+        }
+      </span>
+    }
+  </div>
+
+  <button type="submit" class="btn btn-primary btn-block" [disabled]="form.invalid || loading">Войти</button>
+  <p class="auth-switch">Нет аккаунта? <a routerLink="/registration" queryParamsHandling="preserve">Зарегистрироваться</a></p>
+
+  <div class="demo-box">
+    <span class="muted">Демо-аккаунты</span>
+    <div class="demo-list">
+      @for (d of demo; track d.email) {
+        <button type="button" class="chip" (click)="fillDemo(d)">{{ d.label }}</button>
+      }
+    </div>
+  </div>
+</form>

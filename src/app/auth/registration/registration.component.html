@@ -1,0 +1,56 @@
+<form class="auth-card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <h2>Регистрация клиента</h2>
+  <p class="muted">Создайте личный кабинет, чтобы выбирать туры и следить за оплатой.</p>
+
+  @if (hasChosenTour) {
+    <div class="alert alert-success">Чтобы оформить выбранный тур, зарегистрируйтесь или войдите.</div>
+  }
+
+  <div class="field" [ngClass]="{ 'has-error': name.invalid && name.touched }">
+    <label for="name">Имя и фамилия</label>
+    <input id="name" type="text" formControlName="name" placeholder="Иван Петров" />
+    @if (name.invalid && name.touched) { <span class="form-help-text">Имя не может быть пустым.</span> }
+  </div>
+
+  <div class="field" [ngClass]="{ 'has-error': email.invalid && email.touched }">
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" placeholder="name@example.ru" />
+    @if (email.invalid && email.touched) {
+      <span class="form-help-text">
+        @if (email.errors?.['required']) { Email не может быть пустым. }
+        @if (email.errors?.['email']) { Введите корректный email. }
+        @if (email.errors?.['forbiddenEmail']) { Этот email уже занят. }
+      </span>
+    }
+    @if (email.pending) { <span class="muted small">Проверяем email…</span> }
+  </div>
+
+  <div class="field" [ngClass]="{ 'has-error': phone.invalid && phone.touched }">
+    <label for="phone">Телефон</label>
+    <input id="phone" type="tel" formControlName="phone" placeholder="+7 (900) 123-45-67" />
+    @if (phone.invalid && phone.touched) {
+      <span class="form-help-text">Введите телефон в формате +7 (900) 123-45-67.</span>
+    }
+  </div>
+
+  <div class="field" [ngClass]="{ 'has-error': password.invalid && password.touched }">
+    <label for="password">Пароль</label>
+    <input id="password" type="password" formControlName="password" placeholder="Не короче 6 символов" autocomplete="new-password" />
+    @if (password.invalid && password.touched) {
+      <span class="form-help-text">
+        @if (password.errors?.['required']) { Пароль не может быть пустым. }
+        @if (password.errors?.['minlength']) {
+          Пароль должен быть не короче {{ password.errors?.['minlength'].requiredLength }} символов. Сейчас {{ password.errors?.['minlength'].actualLength }}.
+        }
+      </span>
+    }
+  </div>
+
+  <label class="check">
+    <input type="checkbox" formControlName="agree" />
+    <span>Согласен с правилами и обработкой персональных данных</span>
+  </label>
+
+  <button type="submit" class="btn btn-primary btn-block" [disabled]="form.invalid || loading">Зарегистрироваться</button>
+  <p class="auth-switch">Уже есть аккаунт? <a routerLink="/login" queryParamsHandling="preserve">Войти</a></p>
+</form>

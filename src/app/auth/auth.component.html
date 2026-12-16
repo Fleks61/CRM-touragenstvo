@@ -1,0 +1,22 @@
+<div class="auth">
+  <section class="auth-hero">
+    <div class="brand brand-lg">
+      <tcrm-icon name="compass" [size]="34"></tcrm-icon>
+      <span class="brand-text"><strong>Маршрут</strong><small>CRM турагентства</small></span>
+    </div>
+    <div class="auth-copy">
+      <h1>Все поездки клиентов в одном журнале</h1>
+      <p>Заявки, бронирования и платежи — от первого звонка до возвращения из отпуска.</p>
+      <a class="btn btn-ghost" routerLink="/tours">Смотреть туры без регистрации</a>
+    </div>
+    <svg class="auth-route" viewBox="0 0 560 300" fill="none" aria-hidden="true">
+      <path class="route-line" d="M40 250 C 120 90, 230 280, 320 150 S 470 40, 520 70" />
+      <g class="route-stop"><circle cx="40" cy="250" r="7" /><text x="54" y="274">Нижний Новгород</text></g>
+      <g class="route-stop"><circle cx="320" cy="150" r="7" /><text x="272" y="186">Стамбул</text></g>
+      <g class="route-stop route-stop-end"><circle cx="520" cy="70" r="9" /><text x="438" y="46">Мальдивы</text></g>
+    </svg>
+  </section>
+  <section class="auth-panel">
+    <router-outlet></router-outlet>
+  </section>
+</div>

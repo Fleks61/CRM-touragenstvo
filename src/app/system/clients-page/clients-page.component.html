@@ -1,0 +1,116 @@
+<div class="page-head">
+  <h1>Клиенты</h1>
+  <button type="button" class="btn btn-primary" (click)="openForm()"><tcrm-icon name="plus"></tcrm-icon>Добавить клиента</button>
+</div>
+
+<div class="toolbar">
+  <label class="search">
+    <tcrm-icon name="search" [size]="16"></tcrm-icon>
+    <input type="search" placeholder="Поиск по имени, телефону, email" [(ngModel)]="term" (ngModelChange)="reload()" />
+  </label>
+  <span class="muted">Найдено: {{ clients.length }}</span>
+</div>
+
+@if (loading) {
+  <p class="muted">Загружаем клиентов…</p>
+} @else {
+  <div class="card table-card">
+    <table class="table">
+      <thead>
+        <tr>
+          <th><button type="button" class="th-sort" (click)="sortBy('fullName')">Клиент {{ arrow('fullName') }}</button></th>
+          <th>Контакты</th>
+          <th><button type="button" class="th-sort" (click)="sortBy('source')">Источник {{ arrow('source') }}</button></th>
+          <th>Менеджер</th>
+          <th>Броней</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of clients | slice: (page - 1) * pageSize : page * pageSize; track c.id) {
+          <tr>
+            <td>
+              <strong>{{ c.fullName }}</strong>
+              <span class="cell-sub">с {{ c.createdAt | date: 'd MMM y' }}</span>
+            </td>
+            <td>{{ c.phone }}<span class="cell-sub">{{ c.email }}</span></td>
+            <td>{{ c.source }}</td>
+            <td>{{ c.managerId ? staffNames.get(c.managerId) : '—' }}</td>
+            <td>{{ bookingCounts.get(c.id!) ?? 0 }}</td>
+            <td class="actions">
+              <button type="button" class="icon-btn" title="Изменить" (click)="openForm(c)"><tcrm-icon name="edit"></tcrm-icon></button>
+              <button *tcrmRole="['admin']" type="button" class="icon-btn danger" title="Удалить" (click)="remove(c)"><tcrm-icon name="trash"></tcrm-icon></button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6" class="empty">Клиентов с такими данными не найдено. Попробуйте изменить запрос.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <tcrm-pager [total]="clients.length" [pageSize]="pageSize" [(page)]="page"></tcrm-pager>
+}
+
+@if (showForm) {
+  <div class="modal-backdrop" (click)="closeForm()">
+    <form class="modal modal-lg" #f="ngForm" (ngSubmit)="save()" (click)="$event.stopPropagation()" novalidate>
+      <h2>{{ editingId ? 'Карточка клиента' : 'Новый клиент' }}</h2>
+
+      <div class="form-grid">
+        <div class="field span-2" [class.has-error]="fullName.invalid && fullName.touched">
+          <label for="fullName">Фамилия и имя</label>
+          <input id="fullName" name="fullName" [(ngModel)]="form.fullName" #fullName="ngModel" required minlength="3" />
+          @if (fullName.invalid && fullName.touched) { <span class="form-help-text">Укажите фамилию и имя, минимум 3 символа.</span> }
+        </div>
+
+        <div class="field" [class.has-error]="phone.invalid && phone.touched">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" [(ngModel)]="form.phone" #phone="ngModel" required [pattern]="phonePattern" placeholder="+7 (900) 123-45-67" />
+          @if (phone.invalid && phone.touched) { <span class="form-help-text">Формат: +7 (900) 123-45-67.</span> }
+        </div>
+
+        <div class="field" [class.has-error]="email.invalid && email.touched">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" [(ngModel)]="form.email" #email="ngModel" required email />
+          @if (email.invalid && email.touched) { <span class="form-help-text">Введите корректный email.</span> }
+        </div>
+
+        <div class="field">
+          <label for="birthDate">Дата рождения</label>
+          <input id="birthDate" name="birthDate" type="date" [(ngModel)]="form.birthDate" />
+        </div>
+
+        <div class="field" [class.has-error]="passport.invalid && passport.touched">
+          <label for="passport">Паспорт (серия и номер)</label>
+          <input id="passport" name="passport" [(ngModel)]="form.passport" #passport="ngModel" pattern="^$|^\d{2} ?\d{2} ?\d{6}$" placeholder="22 10 400000" />
+          @if (passport.invalid && passport.touched) { <span class="form-help-text">Формат: 22 10 400000.</span> }
+        </div>
+
+        <div class="field">
+          <label for="source">Откуда узнал</label>
+          <select id="source" name="source" [(ngModel)]="form.source">
+            @for (s of sources; track s) { <option [value]="s">{{ s }}</option> }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="managerId">Ответственный менеджер</label>
+          <select id="managerId" name="managerId" [(ngModel)]="form.managerId">
+            <option [ngValue]="null">Не назначен</option>
+            @for (u of staff; track u.id) { <option [ngValue]="u.id">{{ u.name }}</option> }
+          </select>
+        </div>
+
+        <div class="field span-2">
+          <label for="notes">Заметки</label>
+          <textarea id="notes" name="notes" rows="3" [(ngModel)]="form.notes"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" (click)="closeForm()">Отмена</button>
+        <button type="submit" class="btn btn-primary" [disabled]="f.invalid || saving">Сохранить</button>
+      </div>
+    </form>
+  </div>
+}

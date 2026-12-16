@@ -1,0 +1,123 @@
+<div class="page-head">
+  <h1>Туры</h1>
+  <button type="button" class="btn btn-primary" (click)="openForm()"><tcrm-icon name="plus"></tcrm-icon>Добавить тур</button>
+</div>
+
+<div class="toolbar toolbar-wrap">
+  <label class="search">
+    <tcrm-icon name="search" [size]="16"></tcrm-icon>
+    <input type="search" placeholder="Название, страна или город" [(ngModel)]="term" />
+  </label>
+  <select [(ngModel)]="country" aria-label="Страна">
+    <option value="">Все страны</option>
+    @for (c of countries; track c) { <option [value]="c">{{ c }}</option> }
+  </select>
+  <select [(ngModel)]="category" aria-label="Тип тура">
+    <option value="">Все типы</option>
+    @for (c of categories; track c) { <option [ngValue]="c">{{ c | statusLabel }}</option> }
+  </select>
+  <input type="number" class="input-sm" min="0" step="5000" placeholder="Цена до, ₽" [(ngModel)]="maxPrice" aria-label="Максимальная цена" />
+  <select [(ngModel)]="sort" aria-label="Сортировка">
+    @for (o of sortOptions; track o.label) { <option [ngValue]="o">{{ o.label }}</option> }
+  </select>
+</div>
+
+@if (loading) {
+  <p class="muted">Загружаем туры…</p>
+} @else {
+  @let rows = filtered(tours) | searchFilter: term : searchKeys | sortBy: sort.key : sort.dir;
+  <div class="tour-grid">
+    @for (t of rows; track t.id) {
+      <tcrm-tour-card [tour]="t">
+        <button type="button" class="btn btn-ghost btn-sm" (click)="openForm(t)"><tcrm-icon name="edit" [size]="15"></tcrm-icon>Изменить</button>
+        <button *tcrmRole="['admin']" type="button" class="btn btn-ghost btn-sm danger" (click)="remove(t)"><tcrm-icon name="trash" [size]="15"></tcrm-icon>Удалить</button>
+      </tcrm-tour-card>
+    } @empty {
+      <div class="card empty-card">
+        <p>Туры по выбранным условиям не найдены.</p>
+        <button type="button" class="btn btn-ghost" (click)="resetFilters()">Сбросить фильтры</button>
+      </div>
+    }
+  </div>
+}
+
+@if (showForm) {
+  <div class="modal-backdrop" (click)="closeForm()">
+    <form class="modal modal-lg" #f="ngForm" (ngSubmit)="save()" (click)="$event.stopPropagation()" novalidate>
+      <h2>{{ editing ? 'Редактирование тура' : 'Новый тур' }}</h2>
+      <div class="form-grid">
+        <div class="field span-2" [class.has-error]="title.invalid && title.touched">
+          <label for="title">Название</label>
+          <input id="title" name="title" [(ngModel)]="form.title" #title="ngModel" required minlength="4" />
+          @if (title.invalid && title.touched) { <span class="form-help-text">Название обязательно, минимум 4 символа.</span> }
+        </div>
+
+        <div class="field" [class.has-error]="countryCtl.invalid && countryCtl.touched">
+          <label for="countryF">Страна</label>
+          <input id="countryF" name="country" [(ngModel)]="form.country" #countryCtl="ngModel" required />
+          @if (countryCtl.invalid && countryCtl.touched) { <span class="form-help-text">Укажите страну.</span> }
+        </div>
+
+        <div class="field" [class.has-error]="city.invalid && city.touched">
+          <label for="city">Город / курорт</label>
+          <input id="city" name="city" [(ngModel)]="form.city" #city="ngModel" required />
+          @if (city.invalid && city.touched) { <span class="form-help-text">Укажите город или курорт.</span> }
+        </div>
+
+        <div class="field">
+          <label for="category">Тип тура</label>
+          <select id="category" name="category" [(ngModel)]="form.category">
+            @for (c of categories; track c) { <option [ngValue]="c">{{ c | statusLabel }}</option> }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="stars">Звёзды отеля</label>
+          <select id="stars" name="hotelStars" [(ngModel)]="form.hotelStars">
+            @for (s of [3, 4, 5]; track s) { <option [ngValue]="s">{{ s }}★</option> }
+          </select>
+        </div>
+
+        <div class="field" [class.has-error]="price.invalid && price.touched">
+          <label for="price">Цена за человека, ₽</label>
+          <input id="price" name="price" type="number" [(ngModel)]="form.price" #price="ngModel" required min="1000" />
+          @if (price.invalid && price.touched) { <span class="form-help-text">Цена не меньше 1 000 ₽.</span> }
+        </div>
+
+        <div class="field" [class.has-error]="days.invalid && days.touched">
+          <label for="days">Длительность, дней</label>
+          <input id="days" name="days" type="number" [(ngModel)]="form.days" #days="ngModel" required min="1" max="60" />
+          @if (days.invalid && days.touched) { <span class="form-help-text">От 1 до 60 дней.</span> }
+        </div>
+
+        <div class="field" [class.has-error]="dateFrom.invalid && dateFrom.touched">
+          <label for="dateFrom">Дата вылета</label>
+          <input id="dateFrom" name="dateFrom" type="date" [(ngModel)]="form.dateFrom" #dateFrom="ngModel" required />
+          @if (dateFrom.invalid && dateFrom.touched) { <span class="form-help-text">Укажите дату вылета.</span> }
+        </div>
+
+        <div class="field" [class.has-error]="seats.invalid && seats.touched">
+          <label for="seats">Всего мест</label>
+          <input id="seats" name="seats" type="number" [(ngModel)]="form.seats" #seats="ngModel" required min="1" max="500" />
+          @if (seats.invalid && seats.touched) { <span class="form-help-text">От 1 до 500 мест.</span> }
+        </div>
+
+        <div class="field span-2">
+          <label for="image">Путь к фотографии</label>
+          <input id="image" name="image" [(ngModel)]="form.image" placeholder="images/tours/tour-1.jpg" />
+          <span class="muted small">Файл кладётся в папку public/images/tours. Без файла показывается заглушка.</span>
+        </div>
+
+        <div class="field span-2" [class.has-error]="desc.invalid && desc.touched">
+          <label for="desc">Описание</label>
+          <textarea id="desc" name="description" rows="3" [(ngModel)]="form.description" #desc="ngModel" required minlength="10"></textarea>
+          @if (desc.invalid && desc.touched) { <span class="form-help-text">Опишите тур, минимум 10 символов.</span> }
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" (click)="closeForm()">Отмена</button>
+        <button type="submit" class="btn btn-primary" [disabled]="f.invalid || saving">Сохранить</button>
+      </div>
+    </form>
+  </div>
+}

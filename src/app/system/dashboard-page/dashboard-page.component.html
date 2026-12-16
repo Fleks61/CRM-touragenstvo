@@ -1,0 +1,73 @@
+<div class="page-head"><h1>Панель управления</h1></div>
+
+@if (loading) {
+  <p class="muted">Загружаем данные…</p>
+} @else {
+  <section class="kpi-grid">
+    <div class="card kpi"><span class="kpi-value">{{ kpi.revenue | priceRub }}</span><span class="kpi-label">получено оплат</span></div>
+    <div class="card kpi"><span class="kpi-value">{{ kpi.bookings }}</span><span class="kpi-label">активных бронирований</span></div>
+    <div class="card kpi"><span class="kpi-value">{{ kpi.newRequests }}</span><span class="kpi-label">новых заявок ждут ответа</span></div>
+    <div class="card kpi"><span class="kpi-value">{{ kpi.occupancy }}%</span><span class="kpi-label">мест в турах занято</span></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2>Оплаты по месяцам</h2>
+      <div class="bars" role="img" aria-label="Оплаты по месяцам">
+        @for (m of monthly; track m[0]) {
+          <div class="bar-col">
+            <span class="bar-value">{{ m[1] / 1000 | number: '1.0-0' }} тыс.</span>
+            <div class="bar" [style.height.%]="(m[1] / maxMonth) * 100"></div>
+            <span class="bar-label">{{ m[0] }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Статусы бронирований</h2>
+      <div class="donut-wrap">
+        <div class="donut" [style.background]="donut"></div>
+        <ul class="legend">
+          @for (s of slices; track s.label) {
+            <li><span class="dot" [style.background]="s.color"></span>{{ s.label }}<strong>{{ s.value }}</strong></li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2>Популярные направления</h2>
+      <ul class="hbars">
+        @for (c of countries; track c[0]) {
+          <li>
+            <span>{{ c[0] }}</span>
+            <div class="hbar"><i [style.width.%]="(c[1] / maxCountry) * 100"></i></div>
+            <strong>{{ c[1] }}</strong>
+          </li>
+        }
+      </ul>
+      <p class="muted small">Число путешественников по активным броням.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Свежие заявки</h2>
+        <a routerLink="/system/requests" class="link">Все заявки</a>
+      </div>
+      <ul class="list">
+        @for (r of recent; track r.id) {
+          <li>
+            <div>
+              <strong>{{ r.clientName }}</strong>
+              <span class="muted small">{{ r.tourId ? tourTitles.get(r.tourId) : 'Без выбранного тура' }} · {{ r.createdAt | date: 'd MMM' }}</span>
+            </div>
+            <span class="badge st-{{ r.status }}">{{ r.status | statusLabel }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}

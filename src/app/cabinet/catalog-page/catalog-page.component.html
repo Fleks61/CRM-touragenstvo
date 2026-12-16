@@ -1,0 +1,61 @@
+<div class="page-head"><h1>Каталог туров</h1></div>
+@if (isGuest) {
+  <p class="muted">Смотрите туры без регистрации. Аккаунт понадобится, когда выберете поездку.</p>
+}
+
+<div class="toolbar toolbar-wrap">
+  <label class="search">
+    <tcrm-icon name="search" [size]="16"></tcrm-icon>
+    <input type="search" placeholder="Страна, город или название" [(ngModel)]="term" />
+  </label>
+  <select [(ngModel)]="category" aria-label="Тип тура">
+    <option value="">Все типы</option>
+    @for (c of categories; track c) { <option [ngValue]="c">{{ c | statusLabel }}</option> }
+  </select>
+  <select [(ngModel)]="sortDir" aria-label="Сортировка по цене">
+    <option value="asc">Сначала дешёвые</option>
+    <option value="desc">Сначала дорогие</option>
+  </select>
+</div>
+
+@if (loading) {
+  <p class="muted">Загружаем каталог…</p>
+} @else {
+  @let rows = byCategory(tours) | searchFilter: term : searchKeys | sortBy: 'price' : sortDir;
+  <div class="tour-grid">
+    @for (t of rows; track t.id) {
+      <tcrm-tour-card [tour]="t">
+        <button type="button" class="btn btn-primary btn-sm" [disabled]="t.seatsLeft === 0" (click)="openRequest(t)">
+          {{ t.seatsLeft === 0 ? 'Мест нет' : isGuest ? 'Выбрать тур' : 'Оставить заявку' }}
+        </button>
+      </tcrm-tour-card>
+    } @empty {
+      <div class="card empty-card"><p>По вашему запросу туров не нашлось. Попробуйте другую страну или тип отдыха.</p></div>
+    }
+  </div>
+}
+
+@if (selected) {
+  <div class="modal-backdrop" (click)="closeRequest()">
+    <form class="modal" #f="ngForm" (ngSubmit)="send()" (click)="$event.stopPropagation()" novalidate>
+      <h2>Заявка на тур</h2>
+      <p class="muted">{{ selected.title }} · {{ selected.price | priceRub }} за человека</p>
+
+      <div class="field" [class.has-error]="phone.invalid && phone.touched">
+        <label for="phone">Телефон для связи</label>
+        <input id="phone" name="phone" [(ngModel)]="form.phone" #phone="ngModel" required [pattern]="phonePattern" placeholder="+7 (900) 123-45-67" />
+        @if (phone.invalid && phone.touched) { <span class="form-help-text">Введите телефон в формате +7 (900) 123-45-67.</span> }
+      </div>
+
+      <div class="field">
+        <label for="comment">Пожелания</label>
+        <textarea id="comment" name="comment" rows="3" [(ngModel)]="form.comment" placeholder="Количество человек, желаемые даты, город вылета"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" (click)="closeRequest()">Отмена</button>
+        <button type="submit" class="btn btn-primary" [disabled]="f.invalid || saving">Отправить заявку</button>
+      </div>
+    </form>
+  </div>
+}

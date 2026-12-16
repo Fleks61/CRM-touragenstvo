@@ -1,0 +1,116 @@
+<div class="page-head">
+  <h1>Бронирования</h1>
+  <button type="button" class="btn btn-primary" (click)="openForm()"><tcrm-icon name="plus"></tcrm-icon>Новая бронь</button>
+</div>
+
+<div class="toolbar">
+  <label class="search">
+    <tcrm-icon name="search" [size]="16"></tcrm-icon>
+    <input type="search" placeholder="Клиент или тур" [(ngModel)]="term" (ngModelChange)="page = 1" />
+  </label>
+  <select [(ngModel)]="statusFilter" (ngModelChange)="page = 1" aria-label="Статус">
+    <option value="">Все статусы</option>
+    @for (s of statuses; track s) { <option [value]="s">{{ s | statusLabel }}</option> }
+  </select>
+</div>
+
+@if (loading) {
+  <p class="muted">Загружаем бронирования…</p>
+} @else {
+  @let rows = byStatus(bookings) | searchFilter: term : searchKeys | sortBy: 'createdAt' : 'desc';
+  <div class="card table-card">
+    <table class="table">
+      <thead>
+        <tr><th>№</th><th>Клиент и тур</th><th>Туристов</th><th>Сумма</th><th>Оплачено</th><th>Статус</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (b of rows | slice: (page - 1) * pageSize : page * pageSize; track b.id) {
+          <tr>
+            <td>{{ b.id }}</td>
+            <td>
+              <strong>{{ b.clientName }}</strong>
+              <span class="cell-sub">{{ b.tourTitle }} · {{ b.createdAt | date: 'd MMM y' }}</span>
+            </td>
+            <td>{{ b.travelers.length }}</td>
+            <td class="nowrap">{{ b.total | priceRub }}</td>
+            <td class="nowrap">
+              {{ b.paid | priceRub }}
+              @if (b.balance > 0 && b.status !== Status.Cancelled) { <span class="cell-sub">осталось {{ b.balance | priceRub }}</span> }
+            </td>
+            <td><span class="badge st-{{ b.status }}">{{ b.status | statusLabel }}</span></td>
+            <td class="actions">
+              <a class="icon-btn" [routerLink]="['/system', 'bookings', b.id]" title="Открыть"><tcrm-icon name="eye"></tcrm-icon></a>
+              @if (b.status !== Status.Cancelled) {
+                <button type="button" class="icon-btn" title="Отменить бронь" (click)="cancel(b)"><tcrm-icon name="x"></tcrm-icon></button>
+              }
+              <button *tcrmRole="['admin']" type="button" class="icon-btn danger" title="Удалить" (click)="remove(b)"><tcrm-icon name="trash"></tcrm-icon></button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7" class="empty">Бронирований по выбранным условиям нет.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <tcrm-pager [total]="rows.length" [pageSize]="pageSize" [(page)]="page"></tcrm-pager>
+}
+
+@if (showForm) {
+  <div class="modal-backdrop" (click)="closeForm()">
+    <form class="modal modal-lg" (ngSubmit)="save()" (click)="$event.stopPropagation()" novalidate>
+      <h2>Новое бронирование</h2>
+
+      <!-- Динамическое добавление элементов при вводе: подсказки клиентов появляются по мере набора -->
+      <div class="field">
+        <label for="clientQuery">Клиент</label>
+        <input id="clientQuery" name="clientQuery" [(ngModel)]="clientQuery" (ngModelChange)="onClientInput()" autocomplete="off" placeholder="Начните вводить фамилию или телефон" />
+        @if (clientQuery.trim() && clientId === null) {
+          @let matches = clients | searchFilter: clientQuery : ['fullName', 'phone'];
+          <ul class="suggest">
+            @for (c of matches | slice: 0 : 5; track c.id) {
+              <li><button type="button" (click)="pickClient(c)">{{ c.fullName }} <span class="muted">{{ c.phone }}</span></button></li>
+            } @empty {
+              <li class="muted suggest-empty">Клиент не найден. Сначала добавьте его в разделе «Клиенты».</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="field">
+        <label for="tourId">Тур</label>
+        <select id="tourId" name="tourId" [(ngModel)]="tourId">
+          <option [ngValue]="null">Выберите тур</option>
+          @for (t of availableTours; track t.id) {
+            <option [ngValue]="t.id">{{ t.title }} — {{ t.price | priceRub }}, мест: {{ t.seatsLeft }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field" [class.has-error]="seatsError">
+        <label for="traveler">Туристы</label>
+        <div class="inline-add">
+          <input id="traveler" name="traveler" [(ngModel)]="travelerInput" placeholder="Имя и фамилия, затем Enter" (keydown.enter)="addTraveler(); $event.preventDefault()" />
+          <button type="button" class="btn btn-ghost" (click)="addTraveler()" [disabled]="!travelerInput.trim()"><tcrm-icon name="plus"></tcrm-icon>Добавить</button>
+        </div>
+        <div class="chips">
+          @for (name of travelers; track $index) {
+            <span class="chip">{{ name }}<button type="button" (click)="removeTraveler($index)" aria-label="Убрать"><tcrm-icon name="x" [size]="13"></tcrm-icon></button></span>
+          }
+        </div>
+        @if (seatsError) { <span class="form-help-text">В туре осталось только {{ selectedTour?.seatsLeft }} мест.</span> }
+      </div>
+
+      <div class="field">
+        <label for="comment">Комментарий</label>
+        <textarea id="comment" name="comment" rows="2" [(ngModel)]="comment"></textarea>
+      </div>
+
+      <div class="total-line"><span>Итого к оплате</span><strong>{{ total | priceRub }}</strong></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" (click)="closeForm()">Отмена</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!canSave">Создать бронь</button>
+      </div>
+    </form>
+  </div>
+}

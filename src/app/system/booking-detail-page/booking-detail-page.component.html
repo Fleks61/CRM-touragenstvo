@@ -1,0 +1,79 @@
+<a routerLink="/system/bookings" class="back-link">← Все бронирования</a>
+
+@if (loading) {
+  <p class="muted">Загружаем бронирование…</p>
+} @else if (notFound || !booking || !tour || !client) {
+  <div class="card empty-card"><p>Бронирование не найдено или сервер недоступен.</p></div>
+} @else {
+  <div class="page-head">
+    <h1>Бронирование №{{ booking.id }}</h1>
+    <select class="select-sm st-{{ booking.status }}" [ngModel]="booking.status" (ngModelChange)="setStatus($event)" aria-label="Статус брони">
+      @for (s of statuses; track s) { <option [value]="s">{{ s | statusLabel }}</option> }
+    </select>
+  </div>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2>Тур</h2>
+      <p><strong>{{ tour.title }}</strong></p>
+      <p class="muted">{{ tour.country }}, {{ tour.city }} · {{ '★'.repeat(tour.hotelStars) }}</p>
+      <p>{{ tour.dateFrom | date: 'd MMMM y' }} — {{ tour.dateTo | date: 'd MMMM y' }} ({{ tour.days | days }})</p>
+      <p class="muted">Создана {{ booking.createdAt | date: 'd MMMM y' }}</p>
+    </div>
+    <div class="card">
+      <h2>Клиент</h2>
+      <p><strong>{{ client.fullName }}</strong></p>
+      <p>{{ client.phone }}<br />{{ client.email }}</p>
+      <h3>Туристы ({{ booking.travelers.length }})</h3>
+      <ul class="plain-list">
+        @for (t of booking.travelers; track $index) { <li>{{ t }}</li> }
+      </ul>
+      @if (booking.comment) { <p class="muted">{{ booking.comment }}</p> }
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Оплата</h2>
+      <span class="muted">{{ paid | priceRub }} из {{ booking.total | priceRub }}</span>
+    </div>
+    <div class="progress" role="progressbar" [attr.aria-valuenow]="progress" aria-valuemin="0" aria-valuemax="100"><i [style.width.%]="progress"></i></div>
+
+    <table class="table">
+      <thead><tr><th>Дата</th><th>Способ</th><th>Сумма</th><th></th></tr></thead>
+      <tbody>
+        @for (p of payments; track p.id) {
+          <tr>
+            <td>{{ p.date | date: 'd MMM y' }}</td>
+            <td>{{ p.method | statusLabel }}</td>
+            <td>{{ p.amount | priceRub }}</td>
+            <td class="actions"><button *tcrmRole="['admin']" type="button" class="icon-btn danger" title="Удалить платёж" (click)="removePayment(p)"><tcrm-icon name="trash"></tcrm-icon></button></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4" class="empty">Платежей пока нет.</td></tr>
+        }
+      </tbody>
+    </table>
+
+    @if (canPay) {
+      <form class="inline-form" #f="ngForm" (ngSubmit)="addPayment()" novalidate>
+        <div class="field" [class.has-error]="amount.invalid && amount.touched">
+          <label for="amount">Сумма платежа, ₽</label>
+          <input id="amount" name="amount" type="number" [(ngModel)]="pay.amount" #amount="ngModel" required min="1" [max]="balance" />
+          @if (amount.invalid && amount.touched) { <span class="form-help-text">Сумма от 1 ₽ до остатка {{ balance | priceRub }}.</span> }
+        </div>
+        <div class="field">
+          <label for="method">Способ</label>
+          <select id="method" name="method" [(ngModel)]="pay.method">
+            @for (m of methods; track m) { <option [value]="m">{{ m | statusLabel }}</option> }
+          </select>
+        </div>
+        <div class="field">
+          <label for="date">Дата</label>
+          <input id="date" name="date" type="date" [(ngModel)]="pay.date" required />
+        </div>
+        <button type="submit" class="btn btn-primary" [disabled]="f.invalid || saving">Принять платёж</button>
+      </form>
+    }
+  </section>
+}

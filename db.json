@@ -1,0 +1,792 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@travel.ru",
+      "password": "admin123",
+      "name": "Алексей Морозов",
+      "role": "admin",
+      "phone": "+7 (831) 200-10-01"
+    },
+    {
+      "id": 2,
+      "email": "anna@travel.ru",
+      "password": "manager123",
+      "name": "Анна Соколова",
+      "role": "manager",
+      "phone": "+7 (831) 200-10-02"
+    },
+    {
+      "id": 3,
+      "email": "pavel@travel.ru",
+      "password": "manager123",
+      "name": "Павел Ильин",
+      "role": "manager",
+      "phone": "+7 (831) 200-10-03"
+    },
+    {
+      "id": 4,
+      "email": "ivan@mail.ru",
+      "password": "client123",
+      "name": "Иван Петров",
+      "role": "client",
+      "phone": "+7 (910) 111-22-33",
+      "clientId": 1
+    },
+    {
+      "id": 5,
+      "email": "olga@mail.ru",
+      "password": "client123",
+      "name": "Ольга Смирнова",
+      "role": "client",
+      "phone": "+7 (920) 222-33-44",
+      "clientId": 2
+    }
+  ],
+  "clients": [
+    {
+      "id": 1,
+      "fullName": "Иван Петров",
+      "phone": "+7 (910) 111-22-33",
+      "email": "ivan@mail.ru",
+      "birthDate": "1988-03-14",
+      "passport": "22 10 400000",
+      "source": "Сайт",
+      "managerId": 2,
+      "notes": "Предпочитает отели 5★, вылет из Нижнего Новгорода",
+      "createdAt": "2026-05-01"
+    },
+    {
+      "id": 2,
+      "fullName": "Ольга Смирнова",
+      "phone": "+7 (920) 222-33-44",
+      "email": "olga@mail.ru",
+      "birthDate": "1991-07-22",
+      "passport": "23 11 407311",
+      "source": "Рекомендация",
+      "managerId": 3,
+      "notes": "",
+      "createdAt": "2026-05-12"
+    },
+    {
+      "id": 3,
+      "fullName": "Дмитрий Кузнецов",
+      "phone": "+7 (917) 226-12-32",
+      "email": "d.kuznetsov@yandex.ru",
+      "birthDate": "1985-11-02",
+      "passport": "24 12 414622",
+      "source": "Соцсети",
+      "managerId": 2,
+      "notes": "",
+      "createdAt": "2026-05-23"
+    },
+    {
+      "id": 4,
+      "fullName": "Мария Фёдорова",
+      "phone": "+7 (918) 239-13-33",
+      "email": "m.fedorova@gmail.com",
+      "birthDate": "1993-01-30",
+      "passport": "25 13 421933",
+      "source": "Повторный клиент",
+      "managerId": 3,
+      "notes": "",
+      "createdAt": "2026-06-03"
+    },
+    {
+      "id": 5,
+      "fullName": "Сергей Орлов",
+      "phone": "+7 (919) 252-14-34",
+      "email": "orlov.s@mail.ru",
+      "birthDate": "1979-05-18",
+      "passport": "26 14 429244",
+      "source": "Звонок",
+      "managerId": 2,
+      "notes": "Предпочитает отели 5★, вылет из Нижнего Новгорода",
+      "createdAt": "2026-06-14"
+    },
+    {
+      "id": 6,
+      "fullName": "Екатерина Белова",
+      "phone": "+7 (920) 265-15-35",
+      "email": "k.belova@yandex.ru",
+      "birthDate": "1996-09-09",
+      "passport": "22 15 436555",
+      "source": "Сайт",
+      "managerId": 3,
+      "notes": "",
+      "createdAt": "2026-06-25"
+    },
+    {
+      "id": 7,
+      "fullName": "Николай Волков",
+      "phone": "+7 (921) 278-16-36",
+      "email": "volkov.n@gmail.com",
+      "birthDate": "1982-12-25",
+      "passport": "23 16 443866",
+      "source": "Рекомендация",
+      "managerId": 2,
+      "notes": "",
+      "createdAt": "2026-07-06"
+    },
+    {
+      "id": 8,
+      "fullName": "Татьяна Громова",
+      "phone": "+7 (922) 291-17-37",
+      "email": "t.gromova@mail.ru",
+      "birthDate": "1975-04-07",
+      "passport": "24 17 451177",
+      "source": "Соцсети",
+      "managerId": 3,
+      "notes": "",
+      "createdAt": "2026-07-17"
+    },
+    {
+      "id": 9,
+      "fullName": "Андрей Лебедев",
+      "phone": "+7 (923) 304-18-38",
+      "email": "a.lebedev@yandex.ru",
+      "birthDate": "1990-08-16",
+      "passport": "25 18 458488",
+      "source": "Повторный клиент",
+      "managerId": 2,
+      "notes": "Предпочитает отели 5★, вылет из Нижнего Новгорода",
+      "createdAt": "2026-07-28"
+    },
+    {
+      "id": 10,
+      "fullName": "Юлия Новикова",
+      "phone": "+7 (924) 317-19-39",
+      "email": "y.novikova@gmail.com",
+      "birthDate": "1994-02-11",
+      "passport": "26 19 465799",
+      "source": "Звонок",
+      "managerId": 3,
+      "notes": "",
+      "createdAt": "2026-08-08"
+    },
+    {
+      "id": 11,
+      "fullName": "Артём Захаров",
+      "phone": "+7 (925) 330-20-40",
+      "email": "zakharov.a@mail.ru",
+      "birthDate": "1987-06-28",
+      "passport": "22 20 473110",
+      "source": "Сайт",
+      "managerId": 2,
+      "notes": "",
+      "createdAt": "2026-08-19"
+    },
+    {
+      "id": 12,
+      "fullName": "Елена Киселёва",
+      "phone": "+7 (926) 343-21-41",
+      "email": "e.kiseleva@yandex.ru",
+      "birthDate": "1983-10-05",
+      "passport": "23 21 480421",
+      "source": "Рекомендация",
+      "managerId": 3,
+      "notes": "",
+      "createdAt": "2026-08-30"
+    },
+    {
+      "id": 13,
+      "fullName": "Максим Тихонов",
+      "phone": "+7 (927) 356-22-42",
+      "email": "m.tikhonov@gmail.com",
+      "birthDate": "1998-03-21",
+      "passport": "24 22 487732",
+      "source": "Соцсети",
+      "managerId": 2,
+      "notes": "Предпочитает отели 5★, вылет из Нижнего Новгорода",
+      "createdAt": "2026-09-10"
+    },
+    {
+      "id": 14,
+      "fullName": "Алина Романова",
+      "phone": "+7 (928) 369-23-43",
+      "email": "a.romanova@mail.ru",
+      "birthDate": "1992-12-12",
+      "passport": "25 23 495043",
+      "source": "Повторный клиент",
+      "managerId": 3,
+      "notes": "",
+      "createdAt": "2026-09-21"
+    }
+  ],
+  "tours": [
+    {
+      "id": 1,
+      "title": "Анталия: всё включено",
+      "country": "Турция",
+      "city": "Анталия",
+      "hotelStars": 5,
+      "price": 68000,
+      "days": 7,
+      "dateFrom": "2027-06-12",
+      "dateTo": "2027-06-19",
+      "seats": 24,
+      "seatsLeft": 22,
+      "category": 0,
+      "description": "Первая линия, песчаный пляж, детский клуб и анимация. Перелёт из Нижнего Новгорода с пересадкой.",
+      "image": "images/tours/tour-1.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Шарм-эль-Шейх: коралловые рифы",
+      "country": "Египет",
+      "city": "Шарм-эль-Шейх",
+      "hotelStars": 4,
+      "price": 54000,
+      "days": 8,
+      "dateFrom": "2027-02-20",
+      "dateTo": "2027-02-28",
+      "seats": 30,
+      "seatsLeft": 26,
+      "category": 0,
+      "description": "Отель рядом с рифом, дайвинг-центр на территории, завтраки и ужины.",
+      "image": "images/tours/tour-2.jpg"
+    },
+    {
+      "id": 3,
+      "title": "Бали: Убуд и пляжи Букит",
+      "country": "Индонезия",
+      "city": "Бали",
+      "hotelStars": 5,
+      "price": 185000,
+      "days": 10,
+      "dateFrom": "2027-04-05",
+      "dateTo": "2027-04-15",
+      "seats": 12,
+      "seatsLeft": 10,
+      "category": 0,
+      "description": "Виллы с бассейном, рисовые террасы Убуда, сёрф-школа и индивидуальные трансферы.",
+      "image": "images/tours/tour-3.jpg"
+    },
+    {
+      "id": 4,
+      "title": "Рим и Флоренция",
+      "country": "Италия",
+      "city": "Рим",
+      "hotelStars": 4,
+      "price": 112000,
+      "days": 7,
+      "dateFrom": "2027-05-14",
+      "dateTo": "2027-05-21",
+      "seats": 16,
+      "seatsLeft": 15,
+      "category": 1,
+      "description": "Колизей, Ватикан, Уффици и обзорные прогулки на русском языке. Переезды на поезде.",
+      "image": "images/tours/tour-4.jpg"
+    },
+    {
+      "id": 5,
+      "title": "Париж: романтические выходные",
+      "country": "Франция",
+      "city": "Париж",
+      "hotelStars": 4,
+      "price": 76000,
+      "days": 4,
+      "dateFrom": "2027-03-12",
+      "dateTo": "2027-03-16",
+      "seats": 14,
+      "seatsLeft": 11,
+      "category": 1,
+      "description": "Отель у Монмартра, круиз по Сене и билеты в Лувр без очереди.",
+      "image": "images/tours/tour-5.jpg"
+    },
+    {
+      "id": 6,
+      "title": "Дубай: города и пустыня",
+      "country": "ОАЭ",
+      "city": "Дубай",
+      "hotelStars": 5,
+      "price": 134000,
+      "days": 6,
+      "dateFrom": "2027-01-18",
+      "dateTo": "2027-01-24",
+      "seats": 20,
+      "seatsLeft": 18,
+      "category": 0,
+      "description": "Бурдж-Халифа, сафари на джипах, отдых на Джумейре. Прямой перелёт.",
+      "image": "images/tours/tour-6.jpg"
+    },
+    {
+      "id": 7,
+      "title": "Мальдивы: атолл Ари",
+      "country": "Мальдивы",
+      "city": "Ари",
+      "hotelStars": 5,
+      "price": 310000,
+      "days": 9,
+      "dateFrom": "2027-03-02",
+      "dateTo": "2027-03-11",
+      "seats": 8,
+      "seatsLeft": 6,
+      "category": 0,
+      "description": "Бунгало над водой, питание «всё включено», снорклинг с китовыми акулами.",
+      "image": "images/tours/tour-7.jpg"
+    },
+    {
+      "id": 8,
+      "title": "Красная Поляна: горные лыжи",
+      "country": "Россия",
+      "city": "Сочи",
+      "hotelStars": 4,
+      "price": 58000,
+      "days": 6,
+      "dateFrom": "2027-01-09",
+      "dateTo": "2027-01-15",
+      "seats": 26,
+      "seatsLeft": 26,
+      "category": 2,
+      "description": "Ски-пасс на 5 дней, прокат экипировки и занятия с инструктором.",
+      "image": "images/tours/tour-8.jpg"
+    },
+    {
+      "id": 9,
+      "title": "Андорра: Гранд Вализ",
+      "country": "Андорра",
+      "city": "Пас-де-ла-Каса",
+      "hotelStars": 4,
+      "price": 98000,
+      "days": 7,
+      "dateFrom": "2027-02-06",
+      "dateTo": "2027-02-13",
+      "seats": 18,
+      "seatsLeft": 16,
+      "category": 2,
+      "description": "Крупнейшая лыжная зона Пиренеев, отель у подъёмника, SPA.",
+      "image": "images/tours/tour-9.jpg"
+    },
+    {
+      "id": 10,
+      "title": "Круиз по Средиземному морю",
+      "country": "Италия",
+      "city": "Генуя",
+      "hotelStars": 5,
+      "price": 165000,
+      "days": 8,
+      "dateFrom": "2027-07-10",
+      "dateTo": "2027-07-18",
+      "seats": 40,
+      "seatsLeft": 38,
+      "category": 3,
+      "description": "Лайнер MSC: Генуя, Барселона, Марсель, Неаполь. Каюта с балконом.",
+      "image": "images/tours/tour-10.jpg"
+    },
+    {
+      "id": 11,
+      "title": "Прага и Карловы Вары",
+      "country": "Чехия",
+      "city": "Прага",
+      "hotelStars": 4,
+      "price": 69000,
+      "days": 5,
+      "dateFrom": "2027-05-01",
+      "dateTo": "2027-05-06",
+      "seats": 22,
+      "seatsLeft": 21,
+      "category": 1,
+      "description": "Староместская площадь, Карлов мост и три дня оздоровительных процедур.",
+      "image": "images/tours/tour-11.jpg"
+    },
+    {
+      "id": 12,
+      "title": "Тбилиси и Кахетия",
+      "country": "Грузия",
+      "city": "Тбилиси",
+      "hotelStars": 4,
+      "price": 47000,
+      "days": 5,
+      "dateFrom": "2027-04-22",
+      "dateTo": "2027-04-27",
+      "seats": 20,
+      "seatsLeft": 18,
+      "category": 1,
+      "description": "Старый город, серные бани, поездка на винодельни Кахетии.",
+      "image": "images/tours/tour-12.jpg"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "clientId": 1,
+      "clientName": "Иван Петров",
+      "phone": "+7 (910) 111-22-33",
+      "tourId": 6,
+      "status": "in_work",
+      "managerId": 2,
+      "comment": "Интересует Дубай на новогодние, 2 взрослых",
+      "createdAt": "2026-12-05"
+    },
+    {
+      "id": 2,
+      "clientId": 2,
+      "clientName": "Ольга Смирнова",
+      "phone": "+7 (920) 222-33-44",
+      "tourId": 7,
+      "status": "new",
+      "managerId": null,
+      "comment": "Нужен перелёт из Москвы",
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": 3,
+      "clientId": null,
+      "clientName": "Роман Гаврилов",
+      "phone": "+7 (903) 555-10-20",
+      "tourId": 1,
+      "status": "new",
+      "managerId": null,
+      "comment": "Семья с ребёнком 6 лет",
+      "createdAt": "2026-12-12"
+    },
+    {
+      "id": 4,
+      "clientId": null,
+      "clientName": "Светлана Дымова",
+      "phone": "+7 (950) 330-44-55",
+      "tourId": 9,
+      "status": "in_work",
+      "managerId": 3,
+      "comment": "Горные лыжи, вылет в феврале",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": 5,
+      "clientId": 3,
+      "clientName": "Дмитрий Кузнецов",
+      "phone": "+7 (915) 215-12-32",
+      "tourId": 10,
+      "status": "done",
+      "managerId": 2,
+      "comment": "Бронь оформлена",
+      "createdAt": "2026-11-28"
+    },
+    {
+      "id": 6,
+      "clientId": null,
+      "clientName": "Виктор Анисимов",
+      "phone": "+7 (961) 777-00-11",
+      "tourId": 3,
+      "status": "rejected",
+      "managerId": 3,
+      "comment": "Нет мест на нужные даты",
+      "createdAt": "2026-11-20"
+    },
+    {
+      "id": 7,
+      "clientId": 5,
+      "clientName": "Сергей Орлов",
+      "phone": "+7 (919) 259-14-34",
+      "tourId": 2,
+      "status": "done",
+      "managerId": 3,
+      "comment": "Бронь оформлена",
+      "createdAt": "2026-10-05"
+    },
+    {
+      "id": 8,
+      "clientId": null,
+      "clientName": "Марина Чернова",
+      "phone": "+7 (904) 400-90-09",
+      "tourId": 12,
+      "status": "new",
+      "managerId": null,
+      "comment": "Хочу поехать вдвоём с мужем",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "id": 9,
+      "clientId": 8,
+      "clientName": "Татьяна Громова",
+      "phone": "+7 (922) 281-17-37",
+      "tourId": 4,
+      "status": "in_work",
+      "managerId": 2,
+      "comment": "Уточняет программу экскурсий",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "id": 10,
+      "clientId": null,
+      "clientName": "Павел Рябов",
+      "phone": "+7 (930) 123-45-67",
+      "tourId": 8,
+      "status": "new",
+      "managerId": null,
+      "comment": "Корпоративный выезд, 8 человек",
+      "createdAt": "2026-12-10"
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "clientId": 1,
+      "tourId": 1,
+      "managerId": 2,
+      "travelers": [
+        "Иван Петров",
+        "Светлана Андреева"
+      ],
+      "total": 136000,
+      "status": "paid",
+      "createdAt": "2026-07-04",
+      "comment": ""
+    },
+    {
+      "id": 2,
+      "clientId": 2,
+      "tourId": 3,
+      "managerId": 3,
+      "travelers": [
+        "Ольга Смирнова",
+        "Павел Андреев"
+      ],
+      "total": 370000,
+      "status": "confirmed",
+      "createdAt": "2026-08-19",
+      "comment": ""
+    },
+    {
+      "id": 3,
+      "clientId": 3,
+      "tourId": 6,
+      "managerId": 2,
+      "travelers": [
+        "Дмитрий Кузнецов",
+        "Дарья Сомова"
+      ],
+      "total": 268000,
+      "status": "paid",
+      "createdAt": "2026-09-02",
+      "comment": ""
+    },
+    {
+      "id": 4,
+      "clientId": 4,
+      "tourId": 4,
+      "managerId": 3,
+      "travelers": [
+        "Мария Фёдорова"
+      ],
+      "total": 112000,
+      "status": "new",
+      "createdAt": "2026-12-08",
+      "comment": ""
+    },
+    {
+      "id": 5,
+      "clientId": 5,
+      "tourId": 2,
+      "managerId": 2,
+      "travelers": [
+        "Сергей Орлов",
+        "Павел Андреев",
+        "Дарья Сомова",
+        "Игорь Зуев"
+      ],
+      "total": 216000,
+      "status": "confirmed",
+      "createdAt": "2026-10-11",
+      "comment": ""
+    },
+    {
+      "id": 6,
+      "clientId": 6,
+      "tourId": 5,
+      "managerId": 3,
+      "travelers": [
+        "Екатерина Белова",
+        "Дарья Сомова"
+      ],
+      "total": 152000,
+      "status": "paid",
+      "createdAt": "2026-10-23",
+      "comment": ""
+    },
+    {
+      "id": 7,
+      "clientId": 7,
+      "tourId": 8,
+      "managerId": 2,
+      "travelers": [
+        "Николай Волков",
+        "Светлана Андреева",
+        "Павел Андреев"
+      ],
+      "total": 174000,
+      "status": "cancelled",
+      "createdAt": "2026-11-03",
+      "comment": ""
+    },
+    {
+      "id": 8,
+      "clientId": 8,
+      "tourId": 10,
+      "managerId": 3,
+      "travelers": [
+        "Татьяна Громова",
+        "Павел Андреев"
+      ],
+      "total": 330000,
+      "status": "confirmed",
+      "createdAt": "2026-11-15",
+      "comment": ""
+    },
+    {
+      "id": 9,
+      "clientId": 9,
+      "tourId": 9,
+      "managerId": 2,
+      "travelers": [
+        "Андрей Лебедев",
+        "Дарья Сомова"
+      ],
+      "total": 196000,
+      "status": "paid",
+      "createdAt": "2026-11-21",
+      "comment": ""
+    },
+    {
+      "id": 10,
+      "clientId": 10,
+      "tourId": 12,
+      "managerId": 3,
+      "travelers": [
+        "Юлия Новикова",
+        "Светлана Андреева"
+      ],
+      "total": 94000,
+      "status": "new",
+      "createdAt": "2026-12-10",
+      "comment": ""
+    },
+    {
+      "id": 11,
+      "clientId": 1,
+      "tourId": 7,
+      "managerId": 2,
+      "travelers": [
+        "Иван Петров",
+        "Павел Андреев"
+      ],
+      "total": 620000,
+      "status": "confirmed",
+      "createdAt": "2026-12-01",
+      "comment": ""
+    },
+    {
+      "id": 12,
+      "clientId": 11,
+      "tourId": 11,
+      "managerId": 3,
+      "travelers": [
+        "Артём Захаров"
+      ],
+      "total": 69000,
+      "status": "paid",
+      "createdAt": "2026-09-27",
+      "comment": ""
+    },
+    {
+      "id": 13,
+      "clientId": 2,
+      "tourId": 5,
+      "managerId": 2,
+      "travelers": [
+        "Ольга Смирнова"
+      ],
+      "total": 76000,
+      "status": "new",
+      "createdAt": "2026-12-11",
+      "comment": ""
+    }
+  ],
+  "payments": [
+    {
+      "id": 1,
+      "bookingId": 1,
+      "amount": 68000,
+      "method": "card",
+      "date": "2026-07-05"
+    },
+    {
+      "id": 2,
+      "bookingId": 1,
+      "amount": 68000,
+      "method": "transfer",
+      "date": "2026-07-13"
+    },
+    {
+      "id": 3,
+      "bookingId": 2,
+      "amount": 111000,
+      "method": "transfer",
+      "date": "2026-08-20"
+    },
+    {
+      "id": 4,
+      "bookingId": 3,
+      "amount": 134000,
+      "method": "cash",
+      "date": "2026-09-03"
+    },
+    {
+      "id": 5,
+      "bookingId": 3,
+      "amount": 134000,
+      "method": "card",
+      "date": "2026-09-11"
+    },
+    {
+      "id": 6,
+      "bookingId": 5,
+      "amount": 64800,
+      "method": "transfer",
+      "date": "2026-10-12"
+    },
+    {
+      "id": 7,
+      "bookingId": 6,
+      "amount": 152000,
+      "method": "cash",
+      "date": "2026-10-25"
+    },
+    {
+      "id": 8,
+      "bookingId": 8,
+      "amount": 99000,
+      "method": "transfer",
+      "date": "2026-11-16"
+    },
+    {
+      "id": 9,
+      "bookingId": 9,
+      "amount": 98000,
+      "method": "cash",
+      "date": "2026-11-22"
+    },
+    {
+      "id": 10,
+      "bookingId": 9,
+      "amount": 98000,
+      "method": "card",
+      "date": "2026-11-30"
+    },
+    {
+      "id": 11,
+      "bookingId": 11,
+      "amount": 186000,
+      "method": "transfer",
+      "date": "2026-12-02"
+    },
+    {
+      "id": 12,
+      "bookingId": 12,
+      "amount": 69000,
+      "method": "cash",
+      "date": "2026-09-29"
+    }
+  ]
+}
