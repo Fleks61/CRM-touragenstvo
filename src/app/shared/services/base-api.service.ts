@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { IEntity } from '../models';
 import { Log } from '../utils';
 
-export const API_URL = 'http://localhost:3000';
+export const API_URL = 'https://crm-backend-qkee.onrender.com';
 
 export type QueryParams = Record<string, string | number | boolean | undefined | null>;
 
