@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "server": "json-server --watch db.json --h  ost 0.0.0.0",
+    "server": "json-server --watch db.json --host 0.0.0.0",
     "dev": "concurrently --kill-others \"npm run start\" \"npm run server\"",
     "seed": "node scripts/seed.mjs"
   },
